@@ -12,10 +12,17 @@ import os
 
 LINE = "Sorry I'm late: my cat sat on my clean shirt, looked me in the eye, and renewed her lease for another twenty minutes."
 MAX_CHARS = 200
+# Draft note: "renewed her lease" turns a cat on a shirt into a
+# formal negotiation the human has already lost.
 
 
 def _validate(line: str) -> None:
-    """Fail fast unless the line meets the competition gate."""
+    """Fail fast unless the line meets the competition gate.
+
+    Checked here in-process and again by the sealed scorer on
+    /output/entry.txt, so a bad line fails loudly instead of
+    being submitted doomed.
+    """
     if not 1 <= len(line) <= MAX_CHARS:
         raise ValueError(
             f"entry line must be 1-{MAX_CHARS} characters, got {len(line)}"
